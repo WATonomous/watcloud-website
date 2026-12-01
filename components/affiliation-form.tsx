@@ -116,6 +116,7 @@ export default function AffiliationForm() {
         ref={formRef}
         showErrorList={"bottom"}
         focusOnFirstError={true}
+        formContext={{ showAdvancedFields: false }}
         templates={RJSFTemplates}
         fields={RJSFFields}
         widgets={RJSFWidgets}
