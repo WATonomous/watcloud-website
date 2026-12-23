@@ -1,78 +1,64 @@
-# Team and Roles
+# Team Handbook
 
-WATcloud is a subteam of [WATonomous](https://watonomous.ca). This page describes how the WATcloud team is organized and what we expect of each role. Other WATonomous subteams have their own procedures.
+How WATcloud works, for its members. Not on the team yet? Start at [Join WATcloud](/get-involved/join).
 
-There are three roles: **incoming members**, **core members** and **team leads**.
+## Roles at a glance
 
-## Incoming members
+| | Incoming member | Core member |
+|---|---|---|
+| Claiming issues | With permission | Freely |
+| Time commitment | — | 8 h/week |
+| Promotion vote | — | ±1 |
 
-New members join once per term, at the start of the term. To join as an incoming member, join our Discord server and fill out the [onboarding-form](/docs/utilities/onboarding-form) before the end of the first week of the term. Members who join later can join the following term.
+## Everyone
 
-Incoming members get the access they need to work on our cluster. At the start of the term, we introduce the team to incoming members and users, and explain how the team is organized.
+### Issues
 
-- **Working on issues and attending meetings:** the rules in [All members](#all-members) apply.
-- **Point of contact:** an incoming member can choose to be paired with a core member as a point of contact.
-- **Becoming a core member:** at the end of each term, incoming members can be considered for promotion to core member (see [Becoming a core member](#becoming-a-core-member)).
+A core member can claim whatever they choose. An incoming member needs permission from a team lead or two core members first.
+
+- No one holds more than three issues at once.
+- Update each claimed issue every 7 days. A missed update gets a friendly nudge; no response within two days means the issue is unassigned.
+- Two weeks without a visible update means the issue is unassigned.
+
+Saying "I can't get to this in time" is expected behaviour, not something to be ashamed of. Say so early so someone else can pick it up.
+
+### Meetings
+
+The weekly meeting is mandatory. You may skip midterm week (one week) and finals (two weeks), and have two more excused absences per term. Announce an absence at least 24 hours ahead.
+
+Everyone follows the [guidelines](/docs/community-docs/watcloud/guidelines).
 
 ## Core members
-
-A core member has wide experience with many parts of our infrastructure and understands the cluster well enough to lead an independent project.
 
 ### Responsibilities
 
 1. **Ownership:** lead an independent project and take complete ownership of a part of our infrastructure or an improvement to it.
 2. **Mentorship:** be a point of contact incoming members can go to for guidance.
-3. **Operations and maintenance:** debug and investigate issues in our CI pipeline and across the nodes of our on-prem and Kubernetes clusters, and respond to Prometheus alerts as they happen. Core members take the initiative to jump onto tasks and production incidents as they arise. Submitting PRs alone is not enough; a core member is willing to help with server maintenance and debugging.
-4. **Reviewing:** review other people's PRs promptly (within three business days). As a temporary rule, for every two PRs a core member submits, they review one PR from someone else.
-
-### Rotations and ownership
-
-At the start of each term, we decide the following and announce them in the first meeting of the term:
-
-- an alert and incident rotation (weekly or bi-weekly),
-- a request intake rotation, where a core member triages requests for infrastructure changes or new infrastructure and escalates to the team leads when needed,
-- area ownership (for example Slurm, Ceph, CI, Kubernetes and the website).
-
-The specific duties of each are set at the same time.
+3. **Operations and maintenance:** debug CI and our on-prem and Kubernetes nodes, respond to Prometheus alerts, and jump onto incidents. Submitting PRs alone is not enough.
+4. **Reviewing:** review others' PRs within three business days. As a temporary rule, review one for every two you submit.
 
 ### Time commitment
 
-A core member contributes at least 8 hours per week to WATcloud, averaged over a rolling four weeks. We judge this by visible output: PR reviews, rotation shifts and incident work.
+At least 8 hours per week, averaged over a rolling four weeks, judged by visible output: PR reviews, rotation shifts and incident work.
 
-## All members
+### Rotations and ownership
 
-These rules apply to both incoming members and core members.
+At the start of each term we set and announce the alert and incident rotation (weekly or bi-weekly), the request intake rotation (triage requests, escalate to team leads) and area ownership (for example Slurm, Ceph, CI, Kubernetes, the website), with the duties of each.
 
-### Working on issues
+## Membership
 
-- A core member can claim whatever they choose. An incoming member needs permission from a team lead or two core members before claiming a task.
-- No one holds more than three issues at once.
-- An update is due on each claimed issue every 7 days. If there is no visible update, a friendly nudge is sent. If there is no response within two days of the nudge, the issue is unassigned.
-- An issue with no visible update for two weeks is unassigned.
+### Becoming a core member
 
-Saying "I can't get to this in time" is expected behaviour, not something to be ashamed of. Please say so early so someone else can pick it up.
+An anonymous vote at the end of each term, among team leads and core members. A team lead's vote counts **+2** or **−2**, a core member's **+1** or **−1**. Abstentions count as zero. A team lead tallies, and a candidate is promoted if the total is above zero.
 
-### Meetings
+### Active, inactive, former
 
-The weekly meeting is mandatory. Members may skip the meetings of midterm week (one week) and finals (two weeks), and have two additional excused absences per term. An absence counts as excused if it is announced at least 24 hours before the meeting.
+- **Active:** meets the time commitment and holds up their rotation shifts.
+- **Inactive:** under the commitment for four weeks without notice, or on co-op or leave. Still a core member. To return, tell the team and ramp back in.
+- **Former:** inactive for a full term.
 
-## Becoming a core member
-
-Promotion happens through an anonymous vote at the end of each term, among all team leads and existing core members.
-
-- A team lead's vote counts for **+2** (in favour) or **−2** (against).
-- A core member's vote counts for **+1** (in favour) or **−1** (against).
-- A team lead tallies the votes.
-- A candidate is promoted if the total is above zero. Abstentions count as zero.
-
-## Active and inactive core members
-
-- **Active:** meets the time commitment above and holds up their rotation shifts.
-- **Inactive:** under the time commitment for four weeks without notice, or on co-op or leave. Inactive is a flag on a core member, who remains a core member. To return to active, tell the team and ramp back in.
-- **Former core member:** a core member who has been inactive for a full term.
-
-Team leads can also remove a core member's status at their discretion.
+Team leads can also remove core member status at their discretion.
 
 ## Team leads
 
-Team leads lead WATcloud. They count for more in the promotion vote, tally the votes, and decide on demotions. Team leads also approve work claimed by incoming members and are the escalation point for the request intake rotation.
+Team leads lead WATcloud. Their votes count double, they tally promotions, decide demotions, approve incoming members' claims and take escalations from intake.

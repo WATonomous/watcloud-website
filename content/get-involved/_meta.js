@@ -2,7 +2,7 @@ const meta = {
   "index": "Introduction",
   "sponsor": "Sponsor",
   "join": "Join WATcloud",
-  "team": "Team and Roles"
+  "team": "Team Handbook"
 }
 
 export default meta
