@@ -552,12 +552,12 @@ This email alert system sends an automatic notification when the selected SLURM 
 
 To subscribe to the email alert, run: 
 ```bash
-./watcloud subscription <job_id> <email>
+watcloud slurm subscribe <job_id> <email>
 ```
 
 To get notified on Discord instead, pass a webhook URL (create one in your Discord channel via **Edit Channel → Integrations → Webhooks → New Webhook → Copy Webhook URL**):
 ```bash
-watcloud subscription <job_id> --discord <webhook_url>
+watcloud slurm subscribe <job_id> --discord=<webhook_url>
 ```
 
 To avoid pasting the webhook every time, export it from your shell profile (e.g. `~/.bashrc`) and pass `--discord` without a value:
