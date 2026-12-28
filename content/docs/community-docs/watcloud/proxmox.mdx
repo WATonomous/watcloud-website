@@ -42,7 +42,7 @@ new file mode 100644
 index 0000000000..8b157e1e13
 --- /dev/null
 +++ b/proxmox/misc-service-machines/ha-microk8s1.tf
-@@ -0,0 +1,75 @@
+@@ -0,0 +1,65 @@
 +# A microk8s VM that runs using Proxmox High Availability (HA) features.
 +# When the host node fails, the VM will be automatically migrated to another node.
 +
@@ -50,14 +50,16 @@ index 0000000000..8b157e1e13
 +  force_recreate_on_change_of = "v0.0.1"
 +
 +  name = "ha-microk8s1"
-+  desc = "This VM is managed by Terraform. Please do not modify it manually."
++  description = "This VM is managed by Terraform. Please do not modify it manually."
 +  target_node = "wato-thor" # just for initial deployment
 +
 +  clone = "ubuntu-22-04-cloudinit-v1"
 +
 +  bios = "ovmf"
-+  cpu = "host"
-+  cores = 2
++  cpu {
++    cores = 2
++    type = "kvm64"
++  }
 +  memory = "10240" # MB
 +  scsihw = "virtio-scsi-pci"
 +
@@ -71,54 +73,45 @@ index 0000000000..8b157e1e13
 +  automatic_reboot = false
 +
 +  disk {
-+    cache = "none"
-+    discard = "on"
++    slot = "scsi0"
 +    size = "25G"
 +    storage = "all_disks_pool"
-+    type = "scsi"
++    discard = true
 +  }
 +
 +  network {
++    id = 0
 +    bridge = "vmbr0"
 +    macaddr   = "76:61:74:6f:30:38" # Preset MAC address registered with the university. Needs to be in sync with host-config
 +    model = "virtio"
 +  }
 +
 +  network {
++    id = 1
 +    bridge = "vmbr1"
 +    model = "virtio"
 +  }
 +
++  # Repeats the source template: the provider removes undeclared settings from a new clone
++  sshkeys = var.wato_ansible_public_key
++  serial {
++    id = 0
++  }
++  disk {
++    slot = "scsi30"
++    type = "cloudinit"
++    storage = "all_disks_pool"
++  }
++
 +  lifecycle {
-+    ignore_changes = [
-+      # Ignore changes in target_node because this is an HA VM
-+      target_node,
-+      # We should not change the VM after cloning
-+      clone,
-+      full_clone,
-+      # The following attributes are inherited from the template and should not be changed
-+      qemu_os,
-+      ipconfig0,
-+      ipconfig1,
-+      network,
-+      ciuser,
-+      agent,
-+      sshkeys,
-+      # These attributes are unstable after the initial creation. They change in value and don't get
-+      # updated in the Terraform state. This is probably a bug in the Proxmox provider.
-+      hostpci,
-+      # These attributes cause VM restarts when changed. We'll manage them manually.
-+      disk,
-+      # These attributes show up as changes when we try to import the VM.
-+      additional_wait,
-+      automatic_reboot,
-+      clone_wait,
-+      define_connection_info,
-+    ]
-+    prevent_removal = true
++    # An update resends the whole VM config, which can reboot the VM or drop its disks and GPUs. Change it with qm.
++    ignore_changes = all
 +  }
 +}
 ```
+
+Once the VM exists, set `prevent_destroy` and `prevent_removal` to `true` in its `lifecycle` block in a follow-up PR.
+If they are part of the first PR and the creation fails halfway, the plan of every other PR fails too.
 
 ### Apply the Terraform configuration
 
@@ -286,6 +279,11 @@ Wrote Terraform state to ./outputs/proxmox/misc-service-machines/state.encrypted
 ```
 
 ### Manually populate the SSH public key for the provisioner
+
+The configuration above already adds the provisioner's SSH key through `sshkeys`, so you only need this step if that key does not work.
+
+The Terraform provider removes the template's password from a new VM.
+Before you log in on the serial terminal as described below, run `qm set 105 --cipassword` on the host machine to set one, and then `qm reboot 105`.
 
 The newer `sshd` servers appear to disable password authentication by default.
 To allow the provisioner to SSH into the VM, we need to manually populate the SSH public key for the provisioner.
