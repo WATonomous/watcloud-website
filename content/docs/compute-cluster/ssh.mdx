@@ -9,6 +9,23 @@ Before proceeding, please make sure that you are a registered user of the WATclo
 SSH stands for Secure Shell. It is a commonly used protocol that allows you to connect to a remote machine and execute commands on it.
 Learn more about SSH [here](https://www.cloudflare.com/learning/access-management/what-is-ssh/).
 
+## Generating an SSH Key
+
+We recommend generating an **ECDSA P-384** key for accessing the WATcloud compute cluster:
+
+```bash copy
+ssh-keygen -t ecdsa -b 384
+```
+
+Then copy the contents of the generated public key (by default `~/.ssh/id_ecdsa.pub`) into the [onboarding form](../utilities/onboarding-form) or [profile editor](../utilities/profile-editor):
+
+```bash copy
+cat ~/.ssh/id_ecdsa.pub
+```
+
+**ECDSA P-521** (`ssh-keygen -t ecdsa -b 521`) and **4096-bit RSA** (`ssh-keygen -t rsa -b 4096`) are also supported alternatives.
+Following the [USG follow-up joint statement on post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/), please avoid generating new `ed25519`, P-256 `ecdsa`, or `dsa` keys.
+
 ## Quick Start
 
 Here's a tool to help you generate a personalized SSH command. This tool will generate a command that you can copy and paste into your terminal.
@@ -80,10 +97,10 @@ You can use SSH agent as follows:
 ```bash copy
 # Start an SSH agent if it's not already running
 [[ -z "$SSH_AUTH_SOCK" ]] && eval "$(ssh-agent -s)"
-# Add your SSH key to the agent. Replace ~/.ssh/id_rsa with the path to your SSH key.
-ssh-add ~/.ssh/id_rsa
+# Add your SSH key to the agent. Replace ~/.ssh/id_ecdsa with the path to your SSH key.
+ssh-add ~/.ssh/id_ecdsa
 # Connect to the cluster
-ssh -v "<ssh_username>@<ssh_host>" # This is the same as ssh -v -i ~/.ssh/id_rsa "<ssh_username>@<ssh_host>" without SSH agent
+ssh -v "<ssh_username>@<ssh_host>" # This is the same as ssh -v -i ~/.ssh/id_ecdsa "<ssh_username>@<ssh_host>" without SSH agent
 # or if you are using a jump host
 ssh -v -o ProxyCommand="ssh -W %h:%p \"<ssh_username>@<ssh_jump_host>\"" "<ssh_username>@<ssh_host>"
 ```
@@ -125,12 +142,12 @@ A real-world example of this is:
 Host bastion
     HostName bastion.watonomous.ca
     User alex
-    IdentityFile ~/.ssh/id_rsa
+    IdentityFile ~/.ssh/id_ecdsa
 
 Host derek3-ubuntu2
     HostName derek3-ubuntu2.cluster.watonomous.ca
     User alex
-    IdentityFile ~/.ssh/id_rsa
+    IdentityFile ~/.ssh/id_ecdsa
     ProxyJump bastion
 ```
 

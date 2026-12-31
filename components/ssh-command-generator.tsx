@@ -131,7 +131,7 @@ function SSHCommandGeneratorImpl({ searchParams }: SearchParamsProps) {
                     <Input
                         type="text"
                         className="focus-visible:ring-0 focus-visible:ring-offset-0"
-                        placeholder="E.g. ~/.ssh/id_rsa"
+                        placeholder="E.g. ~/.ssh/id_ecdsa"
                         value={sshKeyPath}
                         onChange={setSSHKeyPathEvt}
                         autoComplete='off'
