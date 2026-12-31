@@ -2,7 +2,9 @@ import {
     bytesToSize,
     pluralize,
     debounce,
+    isSlug,
     parseAttributes,
+    slugify,
 } from '../utils';
 
 describe('bytesToSize', () => {
@@ -216,5 +218,25 @@ describe('parseAttributes', () => {
         };
 
         expect(parseAttributes(input)).toEqual(expected);
+    });
+});
+
+describe('isSlug', () => {
+    test.each([
+        'uwrt',
+        'fydp-2025-se---cloudmesh',
+        slugify('FYDP 2025 - Audiobook'),
+    ])('accepts %p', (slug: string) => {
+        expect(isSlug(slug)).toBe(true);
+    });
+
+    test.each([
+        '',
+        '../../users/data/someone',
+        'uwrt.yml',
+        'UWRT',
+        'uwrt\n',
+    ])('rejects %p', (slug: string) => {
+        expect(isSlug(slug)).toBe(false);
     });
 });

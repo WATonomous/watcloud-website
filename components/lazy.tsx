@@ -7,6 +7,7 @@
 
 import dynamic from 'next/dynamic'
 
+export const AffiliationProfileEditor = dynamic(() => import('@/components/affiliation-profile-editor').then((m) => m.AffiliationProfileEditor))
 export const AffiliationForm = dynamic(() => import('@/components/affiliation-form'))
 export const AssetInspector = dynamic(() => import('@/components/assets').then((m) => m.AssetInspector))
 export const AssetUploader = dynamic(() => import('@/components/assets').then((m) => m.AssetUploader))

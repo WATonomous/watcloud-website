@@ -176,6 +176,10 @@ export function slugify(text: string) {
   return text.toLowerCase().replace(/ /g, "-").replace(/[^\w-]+/g, "")
 }
 
+export function isSlug(text: string) {
+  return /^[a-z0-9_-]+$/.test(text)
+}
+
 /**
  * Returns a hash code from a string
  * @param  {String} str The string to hash.

@@ -42,12 +42,11 @@ import { Toaster } from "@/components/ui/sonner";
 import { toast } from "sonner";
 import { SearchParamsProps, withSearchParams } from "@/components/with-search-params";
 import { encodeURI as b64EncodeURI, decode as b64Decode } from "js-base64";
-import { INITIAL_FORM_DATA_QUERY_PARAM } from "@/lib/onboarding-form";
+import { EXPIRES_AT_QUERY_PARAM, INITIAL_FORM_DATA_QUERY_PARAM } from "@/lib/onboarding-form";
 
 // Inferred JSON types of differing allOf entries gain `key?: undefined`, which JSONSchema7 rejects.
 const userSchemaJSON = userSchemaGeneratedJSON as unknown as JSONSchema7;
 
-export const EXPIRES_AT_QUERY_PARAM = "expires-at";
 const FORM_STATE_KEY = "onboarding-form-state";
 
 const dayjs = getDayjsRelative();
@@ -176,7 +175,7 @@ function OnboardingFormImpl({ searchParams }: SearchParamsProps) {
         initialFormData = savedFormData;
         dataSource = "sessionStorage";
       } else if (expiresAtFromParam && Date.parse(expiresAtFromParam) < Date.now()) {
-        toast.warning(`The form data from the query params is too old (expired ${dayjs().to(expiresAtFromParam)}). Not using it. If you are editing an existing profile, you can request a new link using the profile editor.`, { duration: 10000 });
+        toast.warning(`The form data from the query params is too old (expired ${dayjs().to(expiresAtFromParam)}). Not using it. If you are editing an existing profile, you can request a new link using the user profile editor.`, { duration: 10000 });
         initialFormData = savedFormData;
         dataSource = "sessionStorage";
       } else {
