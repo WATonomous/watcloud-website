@@ -6,72 +6,33 @@ To ensure that everyone has a fair share of resources, we enforce a set of quota
 
 ## Disk quotas
 
-### Default disk quotas
+There are three kinds of disk quotas:
 
-This section lists the default per-user disk quotas. These quotas are subject to change as we learn more about the usage patterns.
+- **Home directory**: a limit on everything in `/home/<username>`.
 
-#### Global disk quotas
+  ```bash copy
+  watcloud quota disk  # how much you have used
+  watcloud du          # what is taking up space
+  ```
 
-Global disk quotas are quotas on filesystems that are shared across all nodes.
+- **Network drives**: a limit on each of your folders on `wato-drive` and `wato-drive2`. All members of an affiliation share the limit of its folder.
+
+  ```bash copy
+  df -h /mnt/wato-drive/users/$USER
+  df -h /mnt/wato-drive/affiliations/<affiliation>
+  ```
+
+- **Job scratch space**: a limit on `/tmp` inside a SLURM job. You choose it with the [`tmpdisk` resource](./slurm#grestmpdisk) when you submit the job.
+
+  ```bash copy
+  watcloud quota disk  # run this inside the job
+  ```
+
+The default limits for each user are:
 
 <GlobalQuotaTable className="mt-4" />
 
-### Checking your disk quota
-
-The method for checking your disk quota depends on the filesystem type (`FS Type`).
-The filesystem type is listed in the [default disk quotas](#default-disk-quotas) section.
-This section describes how to check your disk quota for each filesystem type.
-
-#### `ceph`
-
-To check your disk quota, run the following command:
-
-```bash copy
-getfattr -n ceph.quota "<path>"
-```
-
-For example, to check the disk quota for your home directory, run the following command:
-
-```bash copy
-getfattr -n ceph.quota "$HOME"
-```
-
-In the output below, the user `ben` has a quota of 20 GiB and unlimited (represented by `0`) files in their home directory.
-
-```
-# file: home/ben
-ceph.quota="max_bytes=21474836480 max_files=0"
-```
-
-To check your current usage, run the following commands:
-
-```bash copy
-getfattr -n ceph.dir.rbytes "<path>"
-getfattr -n ceph.dir.rfiles "<path>"
-```
-
-For example, to check the current usage of your home directory, run the following commands:
-
-```bash copy
-getfattr -n ceph.dir.rbytes "$HOME"
-getfattr -n ceph.dir.rfiles "$HOME"
-```
-
-In the output below, the user `ben` has used 16.8 GiB of space across 210,104 files in their home directory.
-
-```
-# file: home/ben
-ceph.dir.rbytes="18056911629"
-
-# file: home/ben
-ceph.dir.rfiles="210104"
-```
-
-### Requesting a disk quota increase
-
-If you find that you regularly exceed your quotas, you can request for a quota increase by specifying your
-desired quota in your profile and have your WATcloud contact[^watcloud-contact] approve it. You can edit your
-profile using the [User Profile Editor](../utilities/profile-editor).
+To request a larger quota, please enter it in your profile with the [User Profile Editor](../utilities/profile-editor) and let your WATcloud contact[^watcloud-contact] know.
 
 [^watcloud-contact]: Your WATcloud contact is the person as described in the [Getting Access](./getting-access#determine-your-watcloud-contact) section.
 

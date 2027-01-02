@@ -72,6 +72,11 @@ We have a few HDD-backed NFS[^nfs] servers that provide large storage for machin
 These NASes are mounted on all development machines at the `/mnt/wato-drive*` directories.
 You can use these mounts to store large files such as datasets and ML model checkpoints.
 
+- `/mnt/wato-drive*/users/<username>`: your personal files. Private by default.
+- `/mnt/wato-drive*/affiliations/<affiliation>`: files shared with everyone in that affiliation, for affiliations that enabled shared storage.
+
+See [disk quotas](./quotas#disk-quotas) for the limits.
+
 [^nfs]: [NFS](https://en.wikipedia.org/wiki/Network_File_System) stands for "Network File System" and is used to share files over a network.
 
 ### Node-local Storage
